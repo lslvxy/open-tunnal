@@ -178,7 +178,7 @@ final class TunnelManager: ObservableObject {
 
     func exportTunnels() {
         let panel = NSSavePanel()
-        panel.nameFieldStringValue = "ZTunnel-backup.json"
+        panel.nameFieldStringValue = "OpenTunnel-backup.json"
         panel.allowedContentTypes = [.json]
         panel.begin { [weak self] response in
             guard response == .OK, let url = panel.url, let self else { return }

@@ -14,7 +14,7 @@ struct MenuBarView: View {
                     .font(.title3)
                     .foregroundStyle(.blue)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("ZTunnel")
+                    Text("OpenTunnel")
                         .fontWeight(.semibold)
                     Text("\(connected) / \(total) 个隧道活跃")
                         .font(.caption)

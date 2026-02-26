@@ -5,7 +5,7 @@ import Security
 
 class KeychainManager {
     static let shared = KeychainManager()
-    private let service = "com.ztunnel.ssh"
+    private let service = "com.opentunnel.ssh"
 
     // MARK: - Save
 
@@ -32,7 +32,7 @@ class KeychainManager {
                 kSecAttrService:      service,
                 kSecAttrAccount:      account,
                 kSecValueData:        data,
-                kSecAttrLabel:        "ZTunnel SSH Password",
+                kSecAttrLabel:        "OpenTunnel SSH Password",
                 kSecAttrAccessible:   kSecAttrAccessibleWhenUnlocked
             ]
             return SecItemAdd(addQuery as CFDictionary, nil) == errSecSuccess

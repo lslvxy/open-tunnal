@@ -168,7 +168,7 @@ final class SSHTunnelProcess {
 
     private func writeAskpassScript(password: String) -> URL? {
         let dir = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ZTunnel-\(tunnelID.uuidString)")
+            .appendingPathComponent("OpenTunnel-\(tunnelID.uuidString)")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         let url = dir.appendingPathComponent("askpass.sh")
         let escaped = password.replacingOccurrences(of: "'", with: "'\\''")

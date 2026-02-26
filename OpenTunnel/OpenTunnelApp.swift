@@ -1,11 +1,11 @@
 import SwiftUI
 
 @main
-struct ZTunnelApp: App {
+struct OpenTunnelApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
     var body: some Scene {
-        WindowGroup("ZTunnel", id: "main") {
+        WindowGroup("OpenTunnel", id: "main") {
             ContentView()
                 .environmentObject(TunnelManager.shared)
                 .frame(minWidth: 700, minHeight: 480)
@@ -28,7 +28,7 @@ struct ZTunnelApp: App {
 }
 
 extension Notification.Name {
-    static let addTunnel = Notification.Name("ZTunnel.addTunnel")
-    static let openMainWindow = Notification.Name("ZTunnel.openMainWindow")
-    static let tunnelStatusChanged = Notification.Name("ZTunnel.tunnelStatusChanged")
+    static let addTunnel = Notification.Name("OpenTunnel.addTunnel")
+    static let openMainWindow = Notification.Name("OpenTunnel.openMainWindow")
+    static let tunnelStatusChanged = Notification.Name("OpenTunnel.tunnelStatusChanged")
 }

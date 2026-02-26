@@ -7,7 +7,7 @@ enum KeyFileStore {
         let support = FileManager.default
             .urls(for: .applicationSupportDirectory, in: .userDomainMask)
             .first!
-            .appendingPathComponent("ZTunnel/keys", isDirectory: true)
+            .appendingPathComponent("OpenTunnel/keys", isDirectory: true)
         try? FileManager.default.createDirectory(
             at: support, withIntermediateDirectories: true
         )

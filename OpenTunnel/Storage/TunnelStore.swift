@@ -9,7 +9,7 @@ class TunnelStore {
         let support = FileManager.default
             .urls(for: .applicationSupportDirectory, in: .userDomainMask)
             .first!
-            .appendingPathComponent("ZTunnel", isDirectory: true)
+            .appendingPathComponent("OpenTunnel", isDirectory: true)
         try? FileManager.default.createDirectory(at: support, withIntermediateDirectories: true)
         return support.appendingPathComponent("tunnels.json")
     }()
@@ -42,7 +42,7 @@ class TunnelStore {
 
     func exportURL() throws -> URL {
         let tmpURL = FileManager.default.temporaryDirectory
-            .appendingPathComponent("ZTunnel-export-\(Date().timeIntervalSince1970).json")
+            .appendingPathComponent("OpenTunnel-export-\(Date().timeIntervalSince1970).json")
         let configs = load()
         let data = try encoder.encode(configs)
         try data.write(to: tmpURL)

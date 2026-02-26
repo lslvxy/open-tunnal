@@ -29,7 +29,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private func setupMenuBar() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         guard let button = statusItem?.button else { return }
-        button.image = NSImage(systemSymbolName: "bolt.shield", accessibilityDescription: "ZTunnel")
+        button.image = NSImage(systemSymbolName: "bolt.shield", accessibilityDescription: "OpenTunnel")
         button.image?.isTemplate = true
         button.action = #selector(togglePopover)
         button.target = self
@@ -94,7 +94,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: "打开主窗口", action: #selector(openMainWindow), keyEquivalent: ""))
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "退出 ZTunnel", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: "退出 OpenTunnel", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         return menu
     }
 

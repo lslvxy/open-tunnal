@@ -5,11 +5,11 @@
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.ztunnel.app</string>
+	<string>com.opentunnel.app</string>
 	<key>CFBundleName</key>
-	<string>ZTunnel</string>
+	<string>OpenTunnel</string>
 	<key>CFBundleDisplayName</key>
-	<string>ZTunnel</string>
+	<string>OpenTunnel</string>
 	<key>CFBundleShortVersionString</key>
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
@@ -27,7 +27,7 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>Copyright © 2026 ZTunnel. All rights reserved.</string>
+	<string>Copyright © 2026 OpenTunnel. All rights reserved.</string>
 	<key>NSUserNotificationAlertStyle</key>
 	<string>alert</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
