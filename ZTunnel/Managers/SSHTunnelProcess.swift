@@ -16,7 +16,6 @@ final class SSHTunnelProcess {
     private var process: Process?
     private var stdErrPipe: Pipe = Pipe()
     private var reconnectTask: Task<Void, Never>?
-    private var tempKeyPath: String?        // temp copy of private key, deleted after use
     private var config: TunnelConfig
     private let logSubject = PassthroughSubject<String, Never>()
 
@@ -65,6 +64,8 @@ final class SSHTunnelProcess {
         let proc = Process()
         proc.executableURL = URL(fileURLWithPath: "/usr/bin/ssh")
 
+        proc.arguments = config.buildSSHArguments()
+
         // Build environment: start from current process env so HOME, PATH etc. are inherited
         var env = ProcessInfo.processInfo.environment
         if env["HOME"] == nil {
@@ -81,12 +82,9 @@ final class SSHTunnelProcess {
             }
         }
 
-        // Private key: copy to an isolated temp file with chmod 600 each launch
-        if config.authMethod == .privateKey, !config.privateKeyPath.isEmpty,
-           let tmpKey = copyKeyToTemp(originalPath: config.privateKeyPath) {
-            proc.arguments = config.buildSSHArguments(privateKeyOverride: tmpKey)
-        } else {
-            proc.arguments = config.buildSSHArguments()
+        // Private key: ensure correct permissions on the stored copy
+        if config.authMethod == .privateKey, !config.privateKeyPath.isEmpty {
+            KeyFileStore.ensurePermissions(at: config.privateKeyPath)
         }
 
         proc.environment = env
@@ -130,7 +128,6 @@ final class SSHTunnelProcess {
     private func handleTermination(exitCode: Int32) {
         stdErrPipe.fileHandleForReading.readabilityHandler = nil
         process = nil
-        cleanupTempKey()
 
         guard status != .disconnected else { return }  // 已主动停止
 
@@ -158,14 +155,6 @@ final class SSHTunnelProcess {
     private func terminateProcess() {
         process?.terminate()
         process = nil
-        cleanupTempKey()
-    }
-
-    private func cleanupTempKey() {
-        if let path = tempKeyPath {
-            try? FileManager.default.removeItem(atPath: path)
-            tempKeyPath = nil
-        }
     }
 
     // MARK: - Log helper
@@ -188,35 +177,6 @@ final class SSHTunnelProcess {
               (try? data.write(to: url)) != nil else { return nil }
         try? FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: url.path)
         return url
-    }
-
-    // MARK: - Private key temp copy
-
-    /// Copies the private key to an isolated temp file with strict 600 permissions.
-    /// Returns the temp path, or nil if copy fails.
-    private func copyKeyToTemp(originalPath: String) -> String? {
-        let expanded = (originalPath as NSString).expandingTildeInPath
-        guard FileManager.default.fileExists(atPath: expanded) else {
-            log("✗ 私钥文件不存在: \(expanded)")
-            return nil
-        }
-        // Use NSTemporaryDirectory() — always writable, no sandbox restriction
-        let destPath = (NSTemporaryDirectory() as NSString)
-            .appendingPathComponent("ztunnel_key_\(UUID().uuidString)")
-        do {
-            try? FileManager.default.removeItem(atPath: destPath)
-            try FileManager.default.copyItem(atPath: expanded, toPath: destPath)
-            try FileManager.default.setAttributes(
-                [.posixPermissions: 0o600],
-                ofItemAtPath: destPath
-            )
-            tempKeyPath = destPath
-            log("🔑 私钥已复制到临时路径")
-            return destPath
-        } catch {
-            log("✗ 私钥复制失败: \(error.localizedDescription)")
-            return nil
-        }
     }
 
 }

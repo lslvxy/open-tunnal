@@ -23,6 +23,7 @@
 		AA000100000000000000000E /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000200000000000000000E /* SettingsView.swift */; };
 		AA000100000000000000000F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA000200000000000000000F /* Assets.xcassets */; };
 		AA0001000000000000000010 /* WindowBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002000000000000000012 /* WindowBridge.swift */; };
+		AA0001000000000000000011 /* KeyFileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0002000000000000000013 /* KeyFileStore.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -34,6 +35,7 @@
 		AA0002000000000000000006 /* TunnelManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelManager.swift; sourceTree = "<group>"; };
 		AA0002000000000000000012 /* WindowBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowBridge.swift; sourceTree = "<group>"; };
 		AA0002000000000000000007 /* TunnelStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelStore.swift; sourceTree = "<group>"; };
+		AA0002000000000000000013 /* KeyFileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyFileStore.swift; sourceTree = "<group>"; };
 		AA0002000000000000000008 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		AA0002000000000000000009 /* TunnelRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelRowView.swift; sourceTree = "<group>"; };
 		AA000200000000000000000A /* TunnelDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelDetailView.swift; sourceTree = "<group>"; };
@@ -109,6 +111,7 @@
 			isa = PBXGroup;
 			children = (
 				AA0002000000000000000007 /* TunnelStore.swift */,
+				AA0002000000000000000013 /* KeyFileStore.swift */,
 			);
 			path = Storage;
 			sourceTree = "<group>";
@@ -224,6 +227,7 @@
 				AA000100000000000000000D /* LogPanelView.swift in Sources */,
 				AA000100000000000000000E /* SettingsView.swift in Sources */,
 				AA0001000000000000000010 /* WindowBridge.swift in Sources */,
+				AA0001000000000000000011 /* KeyFileStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

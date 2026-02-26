@@ -91,8 +91,7 @@ struct TunnelConfig: Identifiable, Codable, Equatable {
     // MARK: - Computed
 
     /// 生成完整 SSH 命令参数数组
-    /// - Parameter privateKeyOverride: 若提供，用此路径替代 privateKeyPath（临时副本）
-    func buildSSHArguments(privateKeyOverride: String? = nil) -> [String] {
+    func buildSSHArguments() -> [String] {
         var args: [String] = []
 
         // 不分配伪终端
@@ -117,10 +116,9 @@ struct TunnelConfig: Identifiable, Codable, Equatable {
             args += ["-C"]
         }
 
-        // 私钥路径（优先使用 override，即临时副本）
-        let keyPath = privateKeyOverride ?? (privateKeyPath.isEmpty ? nil : (privateKeyPath as NSString).expandingTildeInPath)
-        if authMethod == .privateKey, let kp = keyPath {
-            args += ["-i", kp]
+        // 私钥路径（已在选择时复制为内部副本，直接使用）
+        if authMethod == .privateKey, !privateKeyPath.isEmpty {
+            args += ["-i", privateKeyPath]
             args += ["-o", "IdentitiesOnly=yes"]
         }
 

@@ -266,8 +266,10 @@ struct TunnelEditView: View {
         panel.message = "选择 SSH 私钥文件"
         panel.canChooseDirectories = false
         panel.allowsMultipleSelection = false
-        if panel.runModal() == .OK, let url = panel.url {
-            privateKeyPath = url.path
-        }
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+
+        // Copy immediately while NSOpenPanel access grant is still active
+        let dest = KeyFileStore.copyKey(from: url)
+        privateKeyPath = dest ?? url.path
     }
 }
